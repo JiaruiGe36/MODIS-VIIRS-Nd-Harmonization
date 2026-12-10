@@ -60,8 +60,6 @@ The VIIRS Nd variable additionally declares `coordinates = "lat lon"`; xarray ma
 
 Both segments declare `Conventions = "CF-1.8"` and include `title`, `summary`, `source`, and UTC creation `history` attributes. Latitude and longitude have declared ranges of −90 to 90 and −180 to 180 degrees, respectively. The MODIS Nd variable declares `valid_min = 0` and `valid_max = 9999`. VIIRS Nd declares `valid_min = 0`, `valid_max` equal to the retained data maximum, and a hard-coded `actual_range = [0, 9999]`. Both Nd variables declare `standard_name = "cloud_droplet_number_concentration"`.
 
-The MODIS conversion retains rows with nonnegative predicted Nd and skips empty years. The VIIRS conversion first drops rows with missing values across the original columns, then selects the required variables and retains nonnegative Nd. The VIIRS conversion explicitly disables `_FillValue` for data variables; the MODIS conversion leaves fill-value handling to the backend defaults. Neither conversion applies an additional Nd multiplier.
-
 ## 6. Reading the files
 
 ```python
@@ -76,14 +74,5 @@ with xr.open_dataset("VIIRS_filtered_all_2019.nc") as ds:
     nd = ds["viirs_nd"].values
 ```
 
-## 7. Implementation limitations and verification
-
-This description is based on the supplied conversion code, not inspection of the published NetCDF files. Actual file counts, observation counts, coverage, and CF compliance should be verified against the released files.
-
-- The ocean mask filter in the VIIRS conversion is commented out; ocean-only coverage must be established upstream. The MODIS input directory is named `only_ocean`, but the converter does not independently verify ocean coverage.
-- The converters do not perform spatial aggregation or validate coordinate ranges, dates, or finite values. Declared valid ranges are metadata, not evidence of filtering.
-- `HHMM` is not a CF-compatible physical time unit. The declared Nd standard name should be checked against the applicable CF standard-name table.
-- The VIIRS `actual_range` is hard-coded rather than calculated from the stored values and should be verified or corrected. Rounding a late-night VIIRS time to midnight wraps the hour to zero without advancing the date.
-- The two segments differ in Nd variable names and time data types; readers should account for these differences.
 
 See [raw_data.md](./raw_data.md) and [model_training_data.md](./model_training_data.md) for upstream data and training methodology.

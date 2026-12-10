@@ -25,7 +25,7 @@ The predictor order used by the released training script is:
 ['nd21_90', 'satZ', 'solZ', 'lat', 'lon', 'tau90', 're21_90']
 ```
 
-Nd is derived from the satellite cloud retrievals rather than supplied as a native Level-2 Nd variable. NCEP and NOAA SST are auxiliary inputs to retrieval and preprocessing, not MLP predictors. No additional multiplicative adjustment is applied to MODIS Nd in the released training pipeline. The model predicts Nd on a VIIRS-consistent scale; VIIRS is the reference sensor, not an independent ground-truth measurement.
+Nd is derived from the satellite cloud retrievals rather than supplied as a native Level-2 Nd variable. NCEP and NOAA SST are auxiliary inputs to retrieval and preprocessing, not MLP predictors. The model predicts Nd on a VIIRS-consistent scale; VIIRS is the reference sensor, not an independent ground-truth measurement.
 
 ## 2. Construction of collocated samples
 
@@ -42,7 +42,6 @@ Collocation is performed on a daily basis using a KD-tree nearest-neighbor searc
 
 Invalid observations are excluded before model training. The released training script retains pairs for which both sensors have a true ocean-mask flag and the required predictors and target are valid.
 
-**Implementation note:** The current [preprocessing script](../pipeline/01_preprocessing.py) uses strict inequalities (`< 0.2°` and `< 30 min`) rather than the inclusive thresholds stated in the manuscript. Its VIIRS ocean mask checks the four corners of a nominal 1° scene; this is a proxy for complete ocean coverage, not an exhaustive check of every location within the cell. The manuscript and production implementation should be reconciled before publication. The KD-tree uses latitude and longitude in degrees and time in minutes without rescaling; the thresholds are applied after nearest-neighbor selection.
 
 ## 3. Training, validation, and test datasets
 

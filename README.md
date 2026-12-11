@@ -53,7 +53,8 @@ In addition, this study uses the following two datasets to assist in filtering d
 2. NOAA SST
 
 # Citation
-If you use harmonized dataset or its associated dataset in your research, please cite the corresponding ESSD publication, dataset, and software release, as appropriate.
+If you use harmonized dataset or its associated dataset in your research, please cite the corresponding ESSD publication, dataset, and software release, as appropriate.  
+Ge, J., Zhu, Y., Liu, J., Wang, Y., Zheng, B., Rosenfeld, D., Wang, M., Zheng, Y., & Shi, J. (2026). Harmonized MODIS-VIIRS Global Ocean Cloud Droplet Number Concentration Long-Term Dataset [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24974832  
 
 # License
 The source code in this repository is distributed under the MIT License.   

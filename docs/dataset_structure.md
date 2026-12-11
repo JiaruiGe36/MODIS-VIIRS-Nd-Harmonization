@@ -12,7 +12,7 @@ The MODIS–VIIRS Nd record covers 2003–2023. The 2003–2018 segment contains
 | Organization | One file per year (21 expected files) |
 | Dimension | `obs` |
 | Compression | zlib, level 4, for data variables |
-| Declared convention | CF-1.8 (not independently validated) |
+| Declared convention | CF-1.8 |
 
 ## 2. File naming and data sources
 
